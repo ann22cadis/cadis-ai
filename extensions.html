@@ -4,126 +4,323 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Расширения | Cadis</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=32">
     <link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
 
     <header>
         <a href="index.html" class="back-btn" title="На главную">
-            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="19" y1="12" x2="5" y2="12"></line>
                 <polyline points="12 19 5 12 12 5"></polyline>
             </svg>
         </a>
+        <button type="button" class="mobile-menu-btn" aria-expanded="false">Menu ▾</button>
+        <nav class="site-nav">
+            <a href="index.html" class="nav-pill">Home</a>
+            <a href="extensions.html" class="nav-pill active">Extensions</a>
+            <a href="prompts.html" class="nav-pill">Prompts</a>
+            <a href="styles.html" class="nav-pill">Prompting</a>
+            <a href="themes.html" class="nav-pill">Themes</a>
+        </nav>
     </header>
 
     <section id="extensions" class="section page-section">
         <div class="section-header">
             <h2>Расширения</h2>
         </div>
-        <div class="grid extensions-grid">
+
+        <div class="ext-showcase-list">
             
-            <div class="card glass">
-                <h3>Dreamweaver</h3>
-                <p>Мощный сюжетный пульт управления. Позволяет прямо во время игры в пару кликов менять сеттинг (AU), добавлять тропы, фетиши и жанры без ручного ввода промптов.</p>
-                
-                <div class="extension-details" id="dreamweaver-details">
-                    <img src="img/extensions/dreamweaver.png" alt="Интерфейс Dreamweaver" class="extension-img dreamweaver-img">
-                    
-                    <div class="extension-text">
-                        <p><strong>Само расширение находится в "Волшебной палочке"</strong>, там, где вы пишете свои сообщения.</p>
-                        
-                        <p><strong>Быстрый сброс:</strong> все выбранные теги красиво отображаются внизу панели. Не нужно искать их по вкладкам, чтобы отключить — просто тыкаете на тег в списке, и он удаляется.</p>
-                        
-                        <h4>Верхние кнопки:</h4>
-                        <ul>
-                            <li><strong>Выбор персонажа:</strong> в групповых чатах можно добавить тег «Глобально» на весь чат (например, жанр фэнтези), а можно выбрать конкретного бота и повесить тег только на него (например, сделать его тайно Protective к вам).</li>
-                            <li><strong>Вкл/выкл:</strong> банально, но расширение можно выключить.</li>
-                            <li><strong>Книга:</strong> если включить, то добавляет коротенькое объяснение каждому тегу.</li>
-                        </ul>
-                        
-                        <h4>Нижние кнопки:</h4>
-                        <ul>
-                            <li><strong>Глубина:</strong> Цифра, которая отвечает за то, насколько глубоко в память ИИ засядут эти правила.</li>
-                        </ul>
-                        
-                        <h4>Что внутри?</h4>
-                        <ul class="features-list">
-                            <li><span>🌌</span> <div><strong>AU:</strong> Омегаверс, соулмейты, вампиры, кицунэ, эпоха возрождения или постапокалипсис.</div></li>
-                            <li><span>📜</span> <div><strong>Правила мира:</strong> задаем атмосферу — будь то тоталитаризм, запрещенная магия или сектантство.</div></li>
-                            <li><span>🎭</span> <div><strong>Жанр:</strong> от лампового Slice of Life и милого Shoujo до жесткого Horror, драмы и эротики.</div></li>
-                            <li><span>😈</span> <div><strong>Поведение:</strong> заставляем бота быть заботливой мамочкой, ревнивым психом или милой булочкой.</div></li>
-                            <li><span>📖</span> <div><strong>Сюжетные тропы:</strong> всеми любимые «от врагов к возлюбленным», «одна кровать», «любовный треугольник» и так далее.</div></li>
-                            <li><span>🖋️</span> <div><strong>Стиль и формат:</strong> стиль написания текста. Стилей мало, потому что я этим особо не пользуюсь, но вы можете что-нибудь предложить или добавить самостоятельно.</div></li>
-                            <li><span>⛓️</span> <div><strong>Фетиши:</strong> небольшой список фетишей, которые можно добавить персонажу.</div></li>
-                            <li><span>🔞</span> <div><strong>Цензура:</strong> выбор рейтинга для вашей РП: SFW, NSFW, Extreme Gore, Pure Smut.</div></li>
-                            <li><span>⚙️</span> <div><strong>Кастом:</strong> если готовых тегов мало, в этом разделе вы можете добавить свои промпты. Есть дополнительная кнопка с большим окном для ввода текста.</div></li>
-                        </ul>
-                        
-                        <div style="margin-top: 2rem; text-align: center;">
-                            <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamweaver-extension" style="width: 100%;">Скопировать ссылку для установки</a>
+            <div class="ext-showcase-card">
+                <div class="ext-split-layout">
+                    <div class="ext-modal-left">
+                        <div class="ext-modal-head">
+                            <span class="ext-modal-badge">Расширение ST</span>
+                            <h3>Dreamweaver</h3>
+                            <p class="ext-card-desc">Мощный сюжетный пульт управления. Позволяет прямо во время игры в пару кликов менять сеттинг (AU), добавлять тропы, фетиши и жанры без ручного ввода промптов.</p>
+                        </div>
+                        <div class="ext-mobile-actions">
+                            <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamweaver-extension">Копировать ссылку</a>
+                            <button type="button" class="btn btn-outline ext-mobile-toggle" aria-expanded="false">Подробнее ▾</button>
+                        </div>
+                        <div class="ext-modal-img-box">
+                            <img src="img/extensions/dreamweaver.png" alt="Интерфейс Dreamweaver">
+                        </div>
+                        <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamweaver-extension" style="width: 100%;">Скопировать ссылку для установки</a>
+                    </div>
+
+                    <div class="ext-modal-right">
+                        <div class="ext-modal-tabs">
+                            <button type="button" class="ext-tab-btn active" data-ext-tab="dw-overview">Обзор и кнопки</button>
+                            <button type="button" class="ext-tab-btn" data-ext-tab="dw-inside">Что внутри?</button>
+                            <button type="button" class="ext-tab-btn" data-ext-tab="dw-beta">🧪 Бета</button>
+                        </div>
+
+                        <div class="ext-tab-panel active" id="dw-overview">
+                            <div class="ext-info-stack">
+                                <div class="ext-info-box">
+                                    <strong>🪄 Где находится:</strong> в «Волшебной палочке», там, где вы пишете свои сообщения.
+                                </div>
+                                <div class="ext-info-box">
+                                    <strong>⚡ Быстрый сброс:</strong> все выбранные теги отображаются внизу панели — просто нажмите на тег в списке, чтобы удалить его без поиска по вкладкам.
+                                </div>
+                            </div>
+
+                            <h4>Верхние кнопки</h4>
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card">
+                                    <strong>Выбор персонажа</strong>
+                                    <span>В групповых чатах можно повесить тег «Глобально» на весь чат (например, фэнтези) или только на конкретного бота (например, Protective).</span>
+                                </div>
+                                <div class="ext-mini-card">
+                                    <strong>Вкл/выкл</strong>
+                                    <span>Быстрое отключение и включение расширения в один клик.</span>
+                                </div>
+                                <div class="ext-mini-card">
+                                    <strong>Книга</strong>
+                                    <span>Добавляет короткое пояснение к каждому тегу.</span>
+                                </div>
+                                <div class="ext-mini-card">
+                                    <strong>Глубина (внизу)</strong>
+                                    <span>Цифра, отвечающая за то, насколько глубоко в память ИИ засядут выбранные правила.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ext-tab-panel" id="dw-inside">
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card"><span>🌌</span><div><strong>AU:</strong> Омегаверс, соулмейты, вампиры, кицунэ, эпоха возрождения или постапокалипсис.</div></div>
+                                <div class="ext-mini-card"><span>📜</span><div><strong>Правила мира:</strong> задаём атмосферу — тоталитаризм, запрещённая магия или сектантство.</div></div>
+                                <div class="ext-mini-card"><span>🎭</span><div><strong>Жанр:</strong> от лампового Slice of Life и милого Shoujo до жёсткого Horror, драмы и эротики.</div></div>
+                                <div class="ext-mini-card"><span>😈</span><div><strong>Поведение:</strong> заботливая мамочка, ревнивый псих или милая булочка.</div></div>
+                                <div class="ext-mini-card"><span>📖</span><div><strong>Сюжетные тропы:</strong> «от врагов к возлюбленным», «одна кровать», «любовный треугольник» и др.</div></div>
+                                <div class="ext-mini-card"><span>🖋️</span><div><strong>Стиль и формат:</strong> стиль написания текста (можно предложить или добавить свой).</div></div>
+                                <div class="ext-mini-card"><span>⛓️</span><div><strong>Фетиши:</strong> подборка фетишей, которые можно добавить персонажу.</div></div>
+                                <div class="ext-mini-card"><span>🔞</span><div><strong>Цензура:</strong> выбор рейтинга для РП: SFW, NSFW, Extreme Gore, Pure Smut.</div></div>
+                                <div class="ext-mini-card"><span>⚙️</span><div><strong>Кастом:</strong> добавляйте свои промпты, есть кнопка с большим окном для ввода текста.</div></div>
+                            </div>
+                        </div>
+                        <div class="ext-tab-panel" id="dw-beta">
+                            <div class="ext-info-stack">
+                                <div class="ext-info-box">
+                                    <strong>🧪 Что это:</strong> тестовая ветка <code>beta</code> с новыми функциями. Основная версия остаётся прежней, а в бете всё новое появляется первым и может работать не идеально.
+                                </div>
+                                <div class="ext-info-box">
+                                    <strong>📦 Как поставить:</strong> в окне установки Таверны укажите ссылку на репозиторий и ветку <code>beta</code>. Название ветки можно скопировать кнопкой ниже.
+                                </div>
+                            </div>
+                            <a href="javascript:void(0)" class="btn btn-outline cadis-copy-btn" data-clipboard-text="beta" style="align-self: flex-start;">Скопировать название ветки: beta</a>
+
+                            <h4>Что нового в бете</h4>
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card"><span>⭐</span><div><strong>Избранное:</strong> звёздочка на любом теге, все избранные собраны в отдельной категории вверху.</div></div>
+                                <div class="ext-mini-card"><span>🎚️</span><div><strong>Ползунок «Сила»:</strong> меняет формулировки, частоту и глубину вставки тегов в промпт.</div></div>
+                                <div class="ext-mini-card"><span>✍️</span><div><strong>Стиль и формат:</strong> теперь с подкатегориями: манера письма, повествование (лицо и время), темп и объём, приёмы, формат текста.</div></div>
+                                <div class="ext-mini-card"><span>🗣️</span><div><strong>Новые стили:</strong> Natural Profanity (естественная брань), Hentai Dialogue, третье лицо с мыслями героя в кавычках.</div></div>
+                                <div class="ext-mini-card"><span>🚫</span><div><strong>Запреты:</strong> новая категория. Клише ИИ, русский язык, поведение ИИ, контент и форматирование: готовые «без GPT-измов», «без повторов», «без длинных тире» и т. д.</div></div>
+                                <div class="ext-mini-card"><span>🧠</span><div><strong>Умные запреты:</strong> запрет на слова отправляется только если эти слова реально встречались, поэтому лишние токены не тратятся.</div></div>
+                                <div class="ext-mini-card"><span>⚙️</span><div><strong>Кастом:</strong> свои теги можно делать правилами или запретами.</div></div>
+                                <div class="ext-mini-card"><span>📝</span><div><strong>Дописанные промпты:</strong> для 20 AU-тегов, у которых раньше не было описания.</div></div>
+                            </div>
+                            <div class="ext-info-box">
+                                <strong>📊 Итого:</strong> около 66 новых тегов (было 191, стало 257) и 12 новых категорий.
+                            </div>
                         </div>
                     </div>
                 </div>
-
-                <div class="card-buttons">
-                    <a href="javascript:void(0)" class="btn btn-small btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamweaver-extension">Копировать ссылку</a>
-                    <a href="javascript:void(0)" class="btn btn-small btn-primary toggle-details-btn" data-target="dreamweaver-details">Подробнее</a>
-                </div>
             </div>
 
-            <div class="card glass">
-                <h3>DreamAlbum</h3>
-                <p>Превращает хаос из генераций картинок в эстетичную галерею и добавляет полезные инструменты прямо в интерфейс чата.</p>
-                
-                <div class="extension-details" id="dreamalbum-details">
-                    <img src="img/extensions/dreamalbum.png" alt="Интерфейс DreamAlbum" class="extension-img">
-                    
-                    <div class="extension-text">
-                        <p><strong>Для чего это нужно?</strong> Если вы активно генерируете арты прямо в чатах ST, то знаете, как легко потерять классную картинку среди десятков сообщений. DreamAlbum решает эту проблему!</p>
-                        
-                        <p style="margin-bottom: 1.5rem; color: var(--accent-silver);"><em>Примечание: расширение создано на основе <a href="https://gitgud.io/Monblant/extblocks" target="_blank" style="color: var(--accent-pink); text-decoration: underline; transition: opacity 0.3s;" onmouseover="this.style.opacity=0.8" onmouseout="this.style.opacity=1">extblocks</a>.</em></p>
-                        
-                        <h4>Главные фичи:</h4>
-                        <ul class="features-list">
-                            <li><span>🖼️</span> <div><strong>Единая галерея (Альбом):</strong> Все изображения из чата собираются в красивой сетке. Доступен полноэкранный просмотр, зум, свайп и поворот.</div></li>
-                            <li><span>✨</span> <div><strong>Интерактивные блоки:</strong> При наведении на картинку появляются кнопки: развернуть, скопировать/отредактировать промпт, перегенерировать или удалить.</div></li>
-                            <li><span>🎨</span> <div><strong>Плавающие стили:</strong> Настройте любимые промпты и генерируйте арты в один клик плавающими кнопками (можно связать с MoodTube!). Долгое нажатие открывает ввод своего запроса.</div></li>
-                            <li><span>🌈</span> <div><strong>Темы оформления:</strong> 6 встроенных тем альбома (Розовая, Сумерки, Темный лес, Океан, Затмение) и автоматическая подстройка под вашу тему ST.</div></li>
-                            <li><span>👻</span> <div><strong>Скрытые фото:</strong> Неудачные генерации можно скрыть из основной сетки (возвращаются долгим нажатием).</div></li>
-                            <li><span>🔍</span> <div><strong>Умный просмотр:</strong> Удобный просмотр и копирование оригинального промпта от любой картинки.</div></li>
-                            <li><span>💬</span> <div><strong>Кнопка «В чат»:</strong> Быстрый прыжок к сообщению, где была создана картинка, чтобы освежить в памяти сюжет.</div></li>
-                            <li><span>🛡️</span> <div><strong>Чистый контекст:</strong> Блоки генераций внешние — они не попадают в контекст РП и экономят ваши токены, чат чистить не придется!</div></li>
-                            <li><span>⚙️</span> <div><strong>Гибкость:</strong> Настройка или отключение кнопок на картинках, поддержка спиннера загрузки вашего расширения.</div></li>
-                        </ul>
-                        
-                        <h4>Важно знать:</h4>
-                        <ul>
-                            <li>Обязательно включите <strong>«Внешние блоки»</strong> в вашем расширении для генерации изображений. (Необязательно, если используете только как альбом).</li>
-                            <li>В стиль вставляйте свой полный тоггл для генерации <strong>без лишних CSS/HTML</strong> (с выводом только <code>&lt;img&gt;</code>).</li>
-                            <li>Кнопка «Удалить» работает только для новых блоков DreamAlbum. Старые картинки в тексте удалить нельзя.</li>
-                            <li>Ищите расширение в "Волшебной палочке"! 🪄</li>
-                        </ul>
-                        
-                        <div style="margin-top: 2rem; text-align: center;">
-                            <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamalbum-extension" style="width: 100%;">Скопировать ссылку для установки</a>
+            <div class="ext-showcase-card">
+                <div class="ext-split-layout">
+                    <div class="ext-modal-left">
+                        <div class="ext-modal-head">
+                            <span class="ext-modal-badge">Расширение ST</span>
+                            <h3>DreamAlbum</h3>
+                            <p class="ext-card-desc">Превращает хаос из генераций картинок в эстетичную галерею и добавляет полезные инструменты прямо в интерфейс чата.</p>
+                        </div>
+                        <div class="ext-mobile-actions">
+                            <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamalbum-extension">Копировать ссылку</a>
+                            <button type="button" class="btn btn-outline ext-mobile-toggle" aria-expanded="false">Подробнее ▾</button>
+                        </div>
+                        <div class="ext-modal-img-box ext-img-dark">
+                            <img src="img/extensions/dreamalbum.png" alt="Интерфейс DreamAlbum">
+                        </div>
+                        <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamalbum-extension" style="width: 100%;">Скопировать ссылку для установки</a>
+                    </div>
+
+                    <div class="ext-modal-right">
+                        <div class="ext-modal-tabs">
+                            <button type="button" class="ext-tab-btn active" data-ext-tab="da-features">Главные фичи</button>
+                            <button type="button" class="ext-tab-btn" data-ext-tab="da-notes">Важно знать</button>
+                            <button type="button" class="ext-tab-btn" data-ext-tab="da-beta">🧪 Бета</button>
+                        </div>
+
+                        <div class="ext-tab-panel active" id="da-features">
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card"><span>🖼️</span><div><strong>Единая галерея:</strong> все картинки из чата в красивой сетке. Полноэкранный просмотр, зум, свайп и поворот.</div></div>
+                                <div class="ext-mini-card"><span>✨</span><div><strong>Интерактивные блоки:</strong> при наведении: развернуть, скопировать/редактировать промпт, перегенерировать или удалить.</div></div>
+                                <div class="ext-mini-card"><span>🎨</span><div><strong>Плавающие стили:</strong> генерация в 1 клик плавающими кнопками (можно связать с MoodTube!). Долгое нажатие — свой запрос.</div></div>
+                                <div class="ext-mini-card"><span>🌈</span><div><strong>6 тем оформления:</strong> Розовая, Сумерки, Тёмный лес, Океан, Затмение и авто-подстройка под тему ST.</div></div>
+                                <div class="ext-mini-card"><span>👻</span><div><strong>Скрытые фото:</strong> неудачные генерации можно скрыть из сетки (возвращаются долгим нажатием).</div></div>
+                                <div class="ext-mini-card"><span>🔍</span><div><strong>Умный просмотр:</strong> удобный просмотр и копирование оригинального промпта от любой картинки.</div></div>
+                                <div class="ext-mini-card"><span>💬</span><div><strong>Кнопка «В чат»:</strong> быстрый прыжок к сообщению, где была создана картинка.</div></div>
+                                <div class="ext-mini-card"><span>🛡️</span><div><strong>Чистый контекст:</strong> внешние блоки не попадают в контекст РП и экономят токены.</div></div>
+                                <div class="ext-mini-card"><span>⚙️</span><div><strong>Гибкость:</strong> настройка или отключение кнопок на картинках, поддержка спиннера загрузки.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="ext-tab-panel" id="da-notes">
+                            <div class="ext-info-stack">
+                                <div class="ext-info-box">
+                                    <strong>Для чего это нужно?</strong> Если вы активно генерируете арты прямо в чатах ST, DreamAlbum собирает их в аккуратный альбом и не даёт потеряться среди сообщений.
+                                </div>
+                                <div class="ext-info-box">
+                                    <em>Примечание: расширение создано на основе <a href="https://gitgud.io/Monblant/extblocks" target="_blank" style="color: var(--accent-silver); text-decoration: underline;">extblocks</a>.</em>
+                                </div>
+                            </div>
+
+                            <h4>Требования и советы</h4>
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card"><strong>Внешние блоки</strong><span>Обязательно включите «Внешние блоки» в вашем расширении генерации (необязательно, если нужен только альбом).</span></div>
+                                <div class="ext-mini-card"><strong>Только &lt;img&gt;</strong><span>В стиль вставляйте полный тоггл без лишних CSS/HTML — с выводом только <code>&lt;img&gt;</code>.</span></div>
+                                <div class="ext-mini-card"><strong>Удаление</strong><span>Кнопка «Удалить» работает только для новых блоков DreamAlbum — старые картинки в тексте удалить нельзя.</span></div>
+                                <div class="ext-mini-card"><strong>Где искать</strong><span>Ищите расширение в «Волшебной палочке»! 🪄</span></div>
+                            </div>
+                        </div>
+                        <div class="ext-tab-panel" id="da-beta">
+                            <div class="ext-info-stack">
+                                <div class="ext-info-box">
+                                    <strong>🧪 Что это:</strong> новая версия лежит в ветке <code>beta2</code> (в ней всё из <code>beta</code> плюс последнее исправление). Работает пока нестабильно, возможны баги.
+                                </div>
+                                <div class="ext-info-box">
+                                    <strong>📦 Как поставить:</strong> в окне установки Таверны укажите ссылку на репозиторий и ветку <code>beta2</code>. Название ветки можно скопировать кнопкой ниже.
+                                </div>
+                            </div>
+                            <a href="javascript:void(0)" class="btn btn-outline cadis-copy-btn" data-clipboard-text="beta2" style="align-self: flex-start;">Скопировать название ветки: beta2</a>
+
+                            <h4>Что нового в бете</h4>
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card"><span>🗂️</span><div><strong>Своё хранилище:</strong> DreamAlbum больше не делит данные с Ext-blocks, поэтому свайпы не стирают картинки. Старые данные подхватываются сами.</div></div>
+                                <div class="ext-mini-card"><span>🖥️</span><div><strong>Полноэкранный альбом</strong> и более быстрая сетка картинок.</div></div>
+                                <div class="ext-mini-card"><span>🔍</span><div><strong>Зум:</strong> щипок и двойной тап в панели «Просмотр».</div></div>
+                                <div class="ext-mini-card"><span>🎨</span><div><strong>Новый редактор стиля:</strong> обложка, проверка названия, кнопки вставки макросов, счётчик, метка несохранённых изменений, сохранение по <code>Ctrl+S</code>.</div></div>
+                                <div class="ext-mini-card"><span>💬</span><div><strong>ООС-пожелание:</strong> если удержать кнопку «Создать», можно добавить пожелание к генерации.</div></div>
+                                <div class="ext-mini-card"><span>🪄</span><div><strong>Кнопка-группа:</strong> одна плавающая кнопка, которая раскрывается вбок и держит до 5 стилей.</div></div>
+                                <div class="ext-mini-card"><span>🗜️</span><div><strong>Сжатие пробелов:</strong> переключатель, который убирает лишние пробелы в контексте запроса и экономит токены.</div></div>
+                                <div class="ext-mini-card"><span>🔑</span><div><strong>API:</strong> отправляется ключ самого профиля, а кнопка «Проверить» теперь действительно проверяет подключение.</div></div>
+                                <div class="ext-mini-card"><span>🧩</span><div><strong>Ext-blocks:</strong> галочка «Установлен Ext-blocks» прячет дубль кнопки редактирования.</div></div>
+                                <div class="ext-mini-card"><span>🔧</span><div><strong>Форк sillyimages (0xl0cal):</strong> исправлены двойные кнопки на картинках. На телефоне первый тап показывает кнопки, второй открывает просмотр.</div></div>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <div class="card-buttons">
-                    <a href="javascript:void(0)" class="btn btn-small btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/dreamalbum-extension">Копировать ссылку</a>
-                    <a href="javascript:void(0)" class="btn btn-small btn-primary toggle-details-btn" data-target="dreamalbum-details">Подробнее</a>
+            <div class="ext-showcase-card">
+                <div class="ext-split-layout">
+                    <div class="ext-modal-left">
+                        <div class="ext-modal-head">
+                            <span class="ext-modal-badge">Расширение ST</span>
+                            <h3>NOVA</h3>
+                            <p class="ext-card-desc">Достраивает вокруг ролевого чата целую соцсеть: лента постов, личные сообщения, ИИ-фото, отношения с персонажами и музыка. Всё синхронизируется с основным чатом.</p>
+                        </div>
+                        <div class="ext-mobile-actions">
+                            <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/NOVA">Копировать ссылку</a>
+                            <button type="button" class="btn btn-outline ext-mobile-toggle" aria-expanded="false">Подробнее ▾</button>
+                        </div>
+                        <div class="ext-modal-img-box">
+                            <img src="img/extensions/nova.png" alt="Интерфейс NOVA" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/NOVA" style="width: 100%;">Скопировать ссылку для установки</a>
+                    </div>
+
+                    <div class="ext-modal-right">
+                        <div class="ext-modal-tabs">
+                            <button type="button" class="ext-tab-btn active" data-ext-tab="nv-features">Главные фичи</button>
+                            <button type="button" class="ext-tab-btn" data-ext-tab="nv-notes">Важно знать</button>
+                        </div>
+
+                        <div class="ext-tab-panel active" id="nv-features">
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card"><span>📰</span><div><strong>Лента:</strong> посты персонажей чата и придуманных NPC. Они реагируют друг на друга и отвечают на ваши посты.</div></div>
+                                <div class="ext-mini-card"><span>💬</span><div><strong>Личные сообщения:</strong> ЛС и групповые беседы, денежные переводы карточкой, пять тем оформления и свои обои.</div></div>
+                                <div class="ext-mini-card"><span>⌨️</span><div><strong>Команды:</strong> <code>/фото</code>, <code>/музыка</code> и <code>/плейлист</code> прямо в поле ввода.</div></div>
+                                <div class="ext-mini-card"><span>💞</span><div><strong>Отношения:</strong> скрытая симпатия персонажей к вам от 0 до 100, шесть уровней и статус в свободной форме.</div></div>
+                                <div class="ext-mini-card"><span>📷</span><div><strong>ИИ-фотографии:</strong> для постов и сообщений, с референсами внешности, чтобы лицо не менялось от кадра к кадру.</div></div>
+                                <div class="ext-mini-card"><span>🎵</span><div><strong>Музыка:</strong> настоящие треки через необязательное расширение MoodTube.</div></div>
+                                <div class="ext-mini-card"><span>🧠</span><div><strong>Память:</strong> события соцсети попадают в основной чат, и персонажи помнят, что было в ленте и ЛС.</div></div>
+                                <div class="ext-mini-card"><span>⚙️</span><div><strong>Настройки:</strong> сколько постов и сообщений уходит в промпт, профили подключения Таверны, блок <code>&lt;thinking&gt;</code>.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="ext-tab-panel" id="nv-notes">
+                            <div class="ext-info-stack">
+                                <div class="ext-info-box">
+                                    <strong>🔌 Что нужно:</strong> SillyTavern и подключённый провайдер текста. Для фото подойдёт Gemini или Naistera (по желанию), для музыки — MoodTube (по желанию).
+                                </div>
+                                <div class="ext-info-box">
+                                    <strong>🔒 Куда уходят данные:</strong> чат, карточки и переписка — в ваш LLM-профиль, описание кадра и референсы — на ваш image-эндпоинт. Блоки «Память» дописываются в сам чат и попадут в его экспорт.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="card glass" style="opacity: 0.6; pointer-events: none;">
-                <h3 style="color: var(--text-muted);">Секретный Проект</h3>
-                <p>Третье расширение уже находится в разработке. Заглядывайте сюда позже! ✨</p>
-                <div class="card-buttons">
-                    <a class="btn btn-small" style="border-color: rgba(166, 155, 163, 0.3); color: var(--text-muted);">Скоро будет...</a>
+            <div class="ext-showcase-card">
+                <div class="ext-split-layout">
+                    <div class="ext-modal-left">
+                        <div class="ext-modal-head">
+                            <span class="ext-modal-badge">Расширение ST</span>
+                            <h3>LOOM</h3>
+                            <p class="ext-card-desc">Мастерская карточек персонажей, персон, лорбуков, сюжетов, промптов и пресетов. Модель пишет черновик, вы оцениваете каждый абзац, и она переписывает только то, что не понравилось.</p>
+                        </div>
+                        <div class="ext-mobile-actions">
+                            <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/LOOM-extension">Копировать ссылку</a>
+                            <button type="button" class="btn btn-outline ext-mobile-toggle" aria-expanded="false">Подробнее ▾</button>
+                        </div>
+                        <div class="ext-modal-img-box">
+                            <img src="img/extensions/loom.png" alt="Интерфейс LOOM" onerror="this.parentElement.style.display='none'">
+                        </div>
+                        <a href="javascript:void(0)" class="btn btn-primary cadis-copy-btn" data-clipboard-text="https://github.com/ann22cadis/LOOM-extension" style="width: 100%;">Скопировать ссылку для установки</a>
+                    </div>
+
+                    <div class="ext-modal-right">
+                        <div class="ext-modal-tabs">
+                            <button type="button" class="ext-tab-btn active" data-ext-tab="lm-modes">Режимы</button>
+                            <button type="button" class="ext-tab-btn" data-ext-tab="lm-notes">Важно знать</button>
+                        </div>
+
+                        <div class="ext-tab-panel active" id="lm-modes">
+                            <div class="ext-mini-grid">
+                                <div class="ext-mini-card"><span>🧑</span><div><strong>Персонаж:</strong> карточка по пунктам формата. Экспорт в Таверну, PNG или JSON, перевод на английский, варианты первого сообщения.</div></div>
+                                <div class="ext-mini-card"><span>🪪</span><div><strong>Персона:</strong> описание персоны, экспорт в Таверну или JSON.</div></div>
+                                <div class="ext-mini-card"><span>📚</span><div><strong>Лорбук:</strong> план записей, текст каждой, ключи с морфологией (сработают на любой падеж слова).</div></div>
+                                <div class="ext-mini-card"><span>🧭</span><div><strong>Сюжет:</strong> цепочка шагов и этапов. Привязывается к чату и следит за ходом ролевой.</div></div>
+                                <div class="ext-mini-card"><span>📝</span><div><strong>Промпт:</strong> короткие ситуативные инструкции для модели, которая ведёт сцену.</div></div>
+                                <div class="ext-mini-card"><span>🎛️</span><div><strong>Пресет:</strong> блоки пресета Chat Completion и «Анализ пресета», который находит строку, из-за которой модель отвечает не так.</div></div>
+                                <div class="ext-mini-card"><span>❤️</span><div><strong>Оценки абзацев:</strong> от 1 до 10 с комментарием. Абзацы с высокой оценкой при переписывании остаются как есть.</div></div>
+                                <div class="ext-mini-card"><span>🕰️</span><div><strong>Версии и импорт:</strong> история с откатом, референсы-картинки, импорт из Таверны и из файлов, темы и мобильная раскладка.</div></div>
+                            </div>
+                        </div>
+
+                        <div class="ext-tab-panel" id="lm-notes">
+                            <div class="ext-info-stack">
+                                <div class="ext-info-box">
+                                    <strong>⚠️ Осторожно:</strong> возможны баги. Перед правкой важных карточек и лорбуков сделайте копии, при импорте LOOM делает их и сам.
+                                </div>
+                                <div class="ext-info-box">
+                                    <strong>🔒 Данные:</strong> расширение не обращается к адресам вне Таверны, ни аналитики, ни сторонних API. Наружу уходит только запрос к языковой модели из выбранного вами профиля.
+                                </div>
+                                <div class="ext-info-box">
+                                    <strong>🔄 Обновление:</strong> автообновление выключено. Обновляйте вручную через менеджер расширений Таверны.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -140,14 +337,6 @@
     </footer>
 
     <div id="toast" class="toast">Скопировано в буфер обмена!</div>
-    
-    <!-- Модальное окно для деталей расширения -->
-    <div id="modal-overlay" class="modal-overlay">
-        <div class="modal-content glass">
-            <button id="modal-close" class="modal-close">&times;</button>
-            <div id="modal-body"></div>
-        </div>
-    </div>
 
     <script src="script.js"></script>
 </body>

@@ -1,5 +1,81 @@
 document.addEventListener('DOMContentLoaded', () => {
 
+    // --- 3D Голографический эффект баннера (мышь + тач на телефоне) ---
+    const holoBanner = document.getElementById('holo-banner');
+    if (holoBanner) {
+        let resetTimer = null;
+
+        const updateBannerTilt = (clientX, clientY) => {
+            const rect = holoBanner.getBoundingClientRect();
+            const x = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+            const y = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
+            const rx = ((0.5 - y) * 7).toFixed(2);
+            const ry = ((x - 0.5) * 9).toFixed(2);
+            const bgX = (20 + x * 60).toFixed(1);
+            const bgY = (20 + y * 60).toFixed(1);
+            const bx = ((x - 0.5) * 14).toFixed(1);
+            const by = ((y - 0.5) * 9).toFixed(1);
+            const px = ((x - 0.5) * -4).toFixed(1);
+            const py = ((y - 0.5) * -3).toFixed(1);
+            const fx = ((x - 0.5) * -28).toFixed(1);
+            const fy = ((y - 0.5) * -14).toFixed(1);
+
+            holoBanner.classList.add('is-tilting');
+            holoBanner.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
+            holoBanner.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
+            holoBanner.style.setProperty('--bg-x', `${bgX}%`);
+            holoBanner.style.setProperty('--bg-y', `${bgY}%`);
+            holoBanner.style.setProperty('--bx', `${bx}px`);
+            holoBanner.style.setProperty('--by', `${by}px`);
+            holoBanner.style.setProperty('--px', `${px}px`);
+            holoBanner.style.setProperty('--py', `${py}px`);
+            holoBanner.style.setProperty('--fx', `${fx}px`);
+            holoBanner.style.setProperty('--fy', `${fy}px`);
+            holoBanner.style.setProperty('--rx', `${rx}deg`);
+            holoBanner.style.setProperty('--ry', `${ry}deg`);
+            holoBanner.style.setProperty('--holo-opacity', '1');
+        };
+
+        const resetBannerTilt = () => {
+            holoBanner.classList.remove('is-tilting');
+            holoBanner.style.setProperty('--rx', '0deg');
+            holoBanner.style.setProperty('--ry', '0deg');
+            holoBanner.style.setProperty('--mx', '50%');
+            holoBanner.style.setProperty('--my', '50%');
+            holoBanner.style.setProperty('--bg-x', '50%');
+            holoBanner.style.setProperty('--bg-y', '50%');
+            holoBanner.style.setProperty('--bx', '0px');
+            holoBanner.style.setProperty('--by', '0px');
+            holoBanner.style.setProperty('--px', '0px');
+            holoBanner.style.setProperty('--py', '0px');
+            holoBanner.style.setProperty('--fx', '0px');
+            holoBanner.style.setProperty('--fy', '0px');
+            holoBanner.style.setProperty('--holo-opacity', '0');
+        };
+
+        holoBanner.addEventListener('pointerdown', (e) => {
+            if (resetTimer) clearTimeout(resetTimer);
+            updateBannerTilt(e.clientX, e.clientY);
+        });
+
+        holoBanner.addEventListener('pointermove', (e) => {
+            if (e.pointerType === 'touch' && e.buttons === 0) return;
+            if (resetTimer) clearTimeout(resetTimer);
+            updateBannerTilt(e.clientX, e.clientY);
+        });
+
+        holoBanner.addEventListener('pointerup', (e) => {
+            if (e.pointerType === 'touch') {
+                resetTimer = setTimeout(resetBannerTilt, 550);
+            }
+        });
+
+        holoBanner.addEventListener('pointercancel', resetBannerTilt);
+        holoBanner.addEventListener('pointerleave', (e) => {
+            if (e.pointerType !== 'touch') resetBannerTilt();
+        });
+    }
+
     // --- Магическая пыльца (Particles) ---
     const particlesContainer = document.getElementById('particles');
     if (particlesContainer) {
@@ -51,11 +127,11 @@ document.addEventListener('DOMContentLoaded', () => {
             navigator.clipboard.writeText(textToCopy).then(() => {
                 showToast();
                 
-                // Визуальная обратная связь на кнопке (если это иконка, можно поменять цвет)
-                const originalColor = button.style.color;
-                button.style.color = '#4CAF50'; // Зеленый цвет успеха
+                // Визуальная обратная связь: на 2 секунды меняем подпись кнопки
+                const originalText = button.textContent;
+                button.textContent = 'Скопировано ✓';
                 setTimeout(() => {
-                    button.style.color = originalColor;
+                    button.textContent = originalText;
                 }, 2000);
             }).catch(err => {
                 console.error('Ошибка копирования: ', err);
@@ -73,6 +149,104 @@ document.addEventListener('DOMContentLoaded', () => {
             toast.classList.remove('show');
         }, 3000);
     }
+
+    // --- Сворачивание фильтров на мобильной версии (Промпты) ---
+    const filterToggleBtn = document.getElementById('filter-toggle-btn');
+    const promptsFilterContainer = document.getElementById('prompts-filter-container');
+    if (filterToggleBtn && promptsFilterContainer) {
+        filterToggleBtn.addEventListener('click', () => {
+            const isOpen = promptsFilterContainer.classList.toggle('open');
+            filterToggleBtn.setAttribute('aria-expanded', String(isOpen));
+            filterToggleBtn.textContent = isOpen ? 'Скрыть фильтры ▴' : 'Фильтры ▾';
+        });
+    }
+
+    // --- Мобильное меню разделов в шапке ---
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const siteNav = document.querySelector('.site-nav');
+    if (mobileMenuBtn && siteNav) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = siteNav.classList.toggle('open');
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            mobileMenuBtn.textContent = isOpen ? 'Menu ▴' : 'Menu ▾';
+        });
+    }
+
+    // --- Предупреждение о переходе по внешней ссылке ---
+    const extWarnOverlay = document.getElementById('external-warn-overlay');
+    const extWarnClose = document.getElementById('external-warn-close');
+    const extWarnCancel = document.getElementById('external-warn-cancel');
+    const extWarnTitle = document.getElementById('external-warn-title');
+    const extWarnUrl = document.getElementById('external-warn-url');
+    const extWarnProceed = document.getElementById('external-warn-proceed');
+
+    if (extWarnOverlay) {
+        const closeExtWarn = () => {
+            extWarnOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        document.querySelectorAll('.external-warn-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const url = link.getAttribute('href');
+                const title = link.getAttribute('data-external-title') || 'Внешний сайт';
+
+                if (!url || url === '#') {
+                    const toastEl = document.getElementById('toast');
+                    if (toastEl) {
+                        toastEl.textContent = 'Ссылка на Outfit Lab скоро появится ✨';
+                        toastEl.classList.add('show');
+                        setTimeout(() => {
+                            toastEl.classList.remove('show');
+                            toastEl.textContent = 'Скопировано в буфер обмена!';
+                        }, 2800);
+                    }
+                    return;
+                }
+
+                extWarnTitle.textContent = `Переход: ${title}`;
+                extWarnUrl.textContent = url;
+                extWarnProceed.setAttribute('href', url);
+                extWarnOverlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        extWarnClose.addEventListener('click', closeExtWarn);
+        extWarnCancel.addEventListener('click', closeExtWarn);
+        extWarnProceed.addEventListener('click', () => {
+            setTimeout(closeExtWarn, 150);
+        });
+        extWarnOverlay.addEventListener('click', (e) => {
+            if (e.target === extWarnOverlay) closeExtWarn();
+        });
+    }
+
+    // --- Переключение вкладок на карточках расширений (без модалок) ---
+    document.querySelectorAll('.ext-showcase-card').forEach(card => {
+        const tabBtns = card.querySelectorAll('.ext-tab-btn');
+        const tabPanels = card.querySelectorAll('.ext-tab-panel');
+        tabBtns.forEach(tabBtn => {
+            tabBtn.addEventListener('click', () => {
+                const targetTab = tabBtn.getAttribute('data-ext-tab');
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+                tabBtn.classList.add('active');
+                const panel = card.querySelector(`#${targetTab}`);
+                if (panel) panel.classList.add('active');
+            });
+        });
+
+        const mobileToggle = card.querySelector('.ext-mobile-toggle');
+        if (mobileToggle) {
+            mobileToggle.addEventListener('click', () => {
+                const isOpen = card.classList.toggle('is-open');
+                mobileToggle.setAttribute('aria-expanded', String(isOpen));
+                mobileToggle.textContent = isOpen ? 'Свернуть ▴' : 'Подробнее ▾';
+            });
+        }
+    });
 
     // --- Раскрытие карточек расширений (Модальное окно) ---
     const toggleBtns = document.querySelectorAll('.toggle-details-btn');
@@ -98,13 +272,27 @@ document.addEventListener('DOMContentLoaded', () => {
                             if (directText) {
                                 navigator.clipboard.writeText(directText).then(() => {
                                     showToast();
-                                    const originalColor = modalCopyBtn.style.color;
-                                    modalCopyBtn.style.color = '#4CAF50';
-                                    setTimeout(() => { modalCopyBtn.style.color = originalColor; }, 2000);
+                                    const originalText = modalCopyBtn.textContent;
+                                    modalCopyBtn.textContent = 'Скопировано ✓';
+                                    setTimeout(() => { modalCopyBtn.textContent = originalText; }, 2000);
                                 });
                             }
                         });
                     }
+
+                    // Переключение вкладок внутри сплит-модалки расширений
+                    const extTabBtns = modalBody.querySelectorAll('.ext-tab-btn');
+                    const extTabPanels = modalBody.querySelectorAll('.ext-tab-panel');
+                    extTabBtns.forEach(tabBtn => {
+                        tabBtn.addEventListener('click', () => {
+                            const targetTab = tabBtn.getAttribute('data-ext-tab');
+                            extTabBtns.forEach(b => b.classList.remove('active'));
+                            extTabPanels.forEach(p => p.classList.remove('active'));
+                            tabBtn.classList.add('active');
+                            const panel = modalBody.querySelector(`#${targetTab}`);
+                            if (panel) panel.classList.add('active');
+                        });
+                    });
 
                     modalOverlay.classList.add('active');
                     document.body.style.overflow = 'hidden'; // блокируем скролл страницы
@@ -174,6 +362,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (filterBtns.length > 0) {
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
+                btn.blur();
                 const isAllBtn = btn.getAttribute('data-filter') === 'all';
                 const isActive = btn.classList.contains('active');
                 
@@ -221,8 +410,28 @@ document.addEventListener('DOMContentLoaded', () => {
                         }
                     }
                 });
+
+                updateResetBtn();
             });
         });
+
+        // Кнопка сброса выбранных тегов (видна, только пока выбран хотя бы один тег)
+        const resetFiltersBtn = document.getElementById('filters-reset-btn');
+        function updateResetBtn() {
+            if (!resetFiltersBtn) return;
+            const count = Array.from(filterBtns).filter(b => b.classList.contains('active') && b.getAttribute('data-filter') !== 'all').length;
+            resetFiltersBtn.hidden = count === 0;
+            resetFiltersBtn.textContent = count > 1 ? `✕ Reset filters (${count})` : '✕ Reset filters';
+        }
+        if (resetFiltersBtn) {
+            resetFiltersBtn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-filter') === 'all'));
+                galleryItems.forEach(item => item.classList.remove('hidden'));
+                const bar = document.getElementById('prompts-filter-container');
+                if (bar) bar.scrollTo({ left: 0, behavior: 'smooth' });
+                updateResetBtn();
+            });
+        }
     }
 
     // Открытие модалки промпта
@@ -236,7 +445,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (currentModalImages.length > 0) {
                 promptModalImg.src = currentModalImages[currentModalImgIndex];
                 promptModalImg.style.display = 'block';
-                if (currentModalImages.length > 1) {
+                const canNavigate = currentModalImages.length > 1 || (activePromptItem && getVisiblePromptItems().length > 1);
+                if (canNavigate) {
                     if (modalPrevBtn) modalPrevBtn.style.display = 'flex';
                     if (modalNextBtn) modalNextBtn.style.display = 'flex';
                 } else {
@@ -250,16 +460,34 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         };
 
+        const getVisiblePromptItems = () => Array.from(galleryItems).filter(el => !el.classList.contains('hidden') && !el.hasAttribute('data-link'));
+        let activePromptItem = null;
+
+        const showSiblingPrompt = (direction) => {
+            const visible = getVisiblePromptItems();
+            if (visible.length <= 1 || !activePromptItem) return;
+            const idx = visible.indexOf(activePromptItem);
+            if (idx === -1) return;
+            const nextIdx = (idx + direction + visible.length) % visible.length;
+            visible[nextIdx].click();
+        };
+
         const showPrevModalImg = () => {
-            if (currentModalImages.length <= 1) return;
-            currentModalImgIndex = (currentModalImgIndex - 1 + currentModalImages.length) % currentModalImages.length;
-            updateModalImage();
+            if (currentModalImages.length > 1 && currentModalImgIndex > 0) {
+                currentModalImgIndex--;
+                updateModalImage();
+            } else {
+                showSiblingPrompt(-1);
+            }
         };
 
         const showNextModalImg = () => {
-            if (currentModalImages.length <= 1) return;
-            currentModalImgIndex = (currentModalImgIndex + 1) % currentModalImages.length;
-            updateModalImage();
+            if (currentModalImages.length > 1 && currentModalImgIndex < currentModalImages.length - 1) {
+                currentModalImgIndex++;
+                updateModalImage();
+            } else {
+                showSiblingPrompt(1);
+            }
         };
 
         if (modalPrevBtn) modalPrevBtn.addEventListener('click', showPrevModalImg);
@@ -267,7 +495,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Клавиатурные стрелки при открытой модалке
         document.addEventListener('keydown', (e) => {
-            if (promptModalOverlay.classList.contains('active') && currentModalImages.length > 1) {
+            if (promptModalOverlay.classList.contains('active')) {
                 if (e.key === 'ArrowLeft') showPrevModalImg();
                 if (e.key === 'ArrowRight') showNextModalImg();
             }
@@ -290,6 +518,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         galleryItems.forEach(item => {
             const openModal = () => {
+                activePromptItem = item;
                 const img = item.querySelector('img');
                 const imagesAttr = item.getAttribute('data-images');
                 if (imagesAttr) {
@@ -309,6 +538,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 const externalLink = item.getAttribute('data-link');
 
                 const updateContent = () => {
+                    // Заголовок в шапке сторис-просмотра
+                    const storyTitleEl = document.getElementById('story-viewer-title');
+                    if (storyTitleEl) {
+                        const promptId = item.getAttribute('data-id');
+                        const modelTag = tags.includes('nano-lite') ? 'Nano Banana 2 Lite' : (tags.includes('nano-pro') ? 'Nano Banana Pro' : '');
+                        const prefix = promptId && /^\d+$/.test(promptId) ? `Prompt #${promptId}` : 'Prompt';
+                        storyTitleEl.textContent = modelTag ? `${prefix} • ${modelTag}` : prefix;
+                    }
+
+                    const storySegs = document.querySelectorAll('#story-progress-track .story-seg');
+                    if (storySegs.length > 0) {
+                        const visible = getVisiblePromptItems();
+                        const pos = Math.max(0, visible.indexOf(item));
+                        const activeSegIdx = pos % storySegs.length;
+                        storySegs.forEach((seg, idx) => seg.classList.toggle('active', idx === activeSegIdx));
+                    }
+
                     // Заполняем мета-информацию
                     const metaContainer = document.getElementById('prompt-modal-meta');
                     if (metaContainer) {
@@ -357,30 +603,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     promptModalText.textContent = promptText;
                     
-                    // Логика сворачивания текста для мобильных
+                    // Скрываем длинный текст промпта по умолчанию (и на ПК, и на телефоне)
                     const textWrapper = document.getElementById('prompt-modal-text-wrapper');
                     const toggleBtn = document.getElementById('prompt-modal-toggle-btn');
                     const fadeEl = document.getElementById('prompt-modal-fade');
                     
-                    if (textWrapper && toggleBtn && fadeEl) {
-                        // Сбрасываем состояния
+                    if (textWrapper && toggleBtn) {
                         promptModalText.classList.remove('collapsed', 'expanded');
                         textWrapper.classList.remove('expanded');
-                        toggleBtn.classList.remove('active');
-                        fadeEl.classList.remove('active');
-                        toggleBtn.style.display = 'none';
-                        
-                        // Проверяем высоту после рендера текста
-                        setTimeout(() => {
-                            // Только для мобильных устройств, если текст слишком длинный
-                            if (window.innerWidth <= 768 && promptModalText.scrollHeight > 140) {
-                                promptModalText.classList.add('collapsed');
-                                toggleBtn.classList.add('active');
-                                fadeEl.classList.add('active');
-                                toggleBtn.textContent = 'Развернуть';
-                                toggleBtn.style.display = 'block';
-                            }
-                        }, 10);
+                        if (fadeEl) fadeEl.classList.remove('active');
+
+                        if (promptText && !externalLink) {
+                            toggleBtn.classList.add('active');
+                            toggleBtn.textContent = 'Открыть промпт';
+                            toggleBtn.style.display = 'block';
+                        } else {
+                            toggleBtn.classList.remove('active');
+                            toggleBtn.style.display = 'none';
+                        }
                     }
                     
                     if (externalLink) {
@@ -411,6 +651,10 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Логика связанных промптов
                     const relatedContainer = document.getElementById('prompt-modal-related-container');
                     const relatedList = document.getElementById('prompt-modal-related-list');
+                    const relatedBtn = document.getElementById('prompt-modal-related-btn');
+                    const modalContentEl = document.querySelector('.prompt-modal-content');
+                    if (modalContentEl) modalContentEl.classList.remove('related-open');
+                    if (relatedBtn) relatedBtn.hidden = true;
                     if (relatedContainer && relatedList) {
                         relatedList.innerHTML = '';
                         const relatedIdsStr = item.getAttribute('data-related');
@@ -438,6 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             
                             if (foundAny) {
                                 relatedContainer.style.display = 'block';
+                                if (relatedBtn) relatedBtn.hidden = false;
                             } else {
                                 relatedContainer.style.display = 'none';
                             }
@@ -447,27 +692,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                 };
 
-                // Сброс скролла и плавное переключение, если модалка уже открыта
+                // Сброс скролла и мгновенное переключение без моргания, если модалка уже открыта
                 if (promptModalOverlay.classList.contains('active')) {
                     const modalBody = document.querySelector('.prompt-modal-body');
                     const textContainer = document.querySelector('.prompt-modal-text-container');
-                    
-                    if (modalBody && textContainer) {
-                        modalBody.classList.add('prompt-modal-transition-fade');
-                        
-                        setTimeout(() => {
-                            updateContent();
-                            // Сбрасываем скролл
-                            modalBody.scrollTop = 0;
-                            textContainer.scrollTop = 0;
-                            
-                            setTimeout(() => {
-                                modalBody.classList.remove('prompt-modal-transition-fade');
-                            }, 50);
-                        }, 150);
-                    } else {
-                        updateContent();
-                    }
+                    updateContent();
+                    if (modalBody) modalBody.scrollTop = 0;
+                    if (textContainer) textContainer.scrollTop = 0;
                 } else {
                     updateContent();
                     // Сброс скролла при первом открытии
@@ -487,8 +718,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const closePromptModal = () => {
             promptModalOverlay.classList.remove('active');
+            const mc = document.querySelector('.prompt-modal-content');
+            if (mc) mc.classList.remove('related-open');
             document.body.style.overflow = '';
         };
+
+        // Кнопка-иконка «Связанные промпты» (на телефоне): открывает и закрывает список
+        const relatedToggleBtn = document.getElementById('prompt-modal-related-btn');
+        const relatedModalContent = document.querySelector('.prompt-modal-content');
+        if (relatedToggleBtn && relatedModalContent) {
+            relatedToggleBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                relatedModalContent.classList.toggle('related-open');
+            });
+            relatedModalContent.addEventListener('click', (e) => {
+                if (!relatedModalContent.classList.contains('related-open')) return;
+                if (e.target.closest('#prompt-modal-related-container') || e.target.closest('#prompt-modal-related-btn')) return;
+                relatedModalContent.classList.remove('related-open');
+            });
+        }
 
         promptModalClose.addEventListener('click', closePromptModal);
         promptModalOverlay.addEventListener('click', (e) => {
@@ -530,25 +778,53 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // Обработчик кнопки развертывания текста промпта
+    // Обработчик кнопки открытия поверхностного окна с текстом промпта
     const togglePromptBtn = document.getElementById('prompt-modal-toggle-btn');
-    if (togglePromptBtn) {
+    const promptTextOverlay = document.getElementById('prompt-text-overlay');
+    const promptTextClose = document.getElementById('prompt-text-close');
+    const promptTextModalContent = document.getElementById('prompt-text-modal-content');
+    const promptTextModalMeta = document.getElementById('prompt-text-modal-meta');
+    const promptTextModalCopy = document.getElementById('prompt-text-modal-copy');
+
+    if (togglePromptBtn && promptTextOverlay) {
+        const closeTextOverlay = () => {
+            promptTextOverlay.classList.remove('active');
+        };
+
         togglePromptBtn.addEventListener('click', () => {
             const textEl = document.getElementById('prompt-modal-text');
-            const textWrapper = document.getElementById('prompt-modal-text-wrapper');
-            
-            if (textEl.classList.contains('collapsed')) {
-                textEl.classList.remove('collapsed');
-                textEl.classList.add('expanded');
-                textWrapper.classList.add('expanded');
-                togglePromptBtn.textContent = 'Свернуть';
-            } else {
-                textEl.classList.remove('expanded');
-                textEl.classList.add('collapsed');
-                textWrapper.classList.remove('expanded');
-                togglePromptBtn.textContent = 'Развернуть';
+            const metaEl = document.getElementById('prompt-modal-meta');
+            if (promptTextModalContent && textEl) {
+                promptTextModalContent.textContent = textEl.textContent;
             }
+            if (promptTextModalMeta && metaEl) {
+                promptTextModalMeta.innerHTML = metaEl.innerHTML;
+            }
+            promptTextOverlay.classList.add('active');
         });
+
+        if (promptTextClose) promptTextClose.addEventListener('click', closeTextOverlay);
+        promptTextOverlay.addEventListener('click', (e) => {
+            if (e.target === promptTextOverlay) closeTextOverlay();
+        });
+        if (promptTextModalCopy) {
+            promptTextModalCopy.addEventListener('click', () => {
+                const txt = promptTextModalContent ? promptTextModalContent.textContent : '';
+                if (!txt) return;
+                navigator.clipboard.writeText(txt).then(() => {
+                    showToast();
+                    const orig = promptTextModalCopy.textContent;
+                    promptTextModalCopy.textContent = 'Скопировано!';
+                    promptTextModalCopy.style.backgroundColor = '#4CAF50';
+                    promptTextModalCopy.style.borderColor = '#4CAF50';
+                    setTimeout(() => {
+                        promptTextModalCopy.textContent = orig;
+                        promptTextModalCopy.style.backgroundColor = '';
+                        promptTextModalCopy.style.borderColor = '';
+                    }, 2000);
+                });
+            });
+        }
     }
 
     // Инициализация каруселей прокрутки картинок в карточках (на странице промптов и других)

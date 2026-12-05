@@ -4,44 +4,196 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cadis | Творчество для SillyTavern</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=32">
     <link rel="icon" type="image/png" href="img/favicon.png">
 </head>
 <body>
 
-    <header>
-        <div class="logo"><a href="index.html">Cadis</a></div>
-    </header>
+    <main class="sticker-home" id="home">
+        <!-- Главный баннер -->
+        <section class="banner-card" id="holo-banner">
+            <div class="pink-banner">
+                <div class="banner-bg-layer"></div>
+                <div class="banner-holo-foil"></div>
+                <div class="banner-holo-glare"></div>
+                <img src="img/index/banner-girl.png" alt="" class="banner-fg-layer">
+                <div class="banner-flowers-layer"></div>
 
-    <section class="hero split-hero" id="home">
-        <!-- Магическая пыльца -->
-        <div class="particles-container" id="particles"></div>
-        
-        <div class="hero-left">
-            <div class="hero-buttons vertical-buttons">
-                <a href="extensions.html" class="btn btn-outline">Расширения</a>
-                <a href="prompts.html" class="btn btn-outline">Промпты</a>
-                <a href="styles.html" class="btn btn-outline">Prompting</a>
-                <a href="themes.html" class="btn btn-outline">Темы</a>
-                <a href="#" class="btn btn-outline">Боты</a>
-                <a href="https://t.me/cadis_ai" target="_blank" class="btn btn-outline">Телеграм</a>
+                <div class="banner-left">
+                    <span class="banner-pill-top">SillyTavern и AI-арт</span>
+                    <div class="banner-title">МАСТЕРСКАЯ</div>
+                    <div class="banner-subtitle-pill">ДЛЯ ВАШИХ ИСТОРИЙ</div>
+                </div>
+
+                <div class="banner-right">
+                    <div class="banner-sticker-logo">Cadis</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Панель меню со стикер-иконками -->
+        <section class="tiles-dock">
+            <div class="tiles-grid">
+                <a href="extensions.html" class="sticker-tile no-sub tone-soft">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <g stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+                                <path d="M22 58 L48 32" fill="none"/>
+                                <path d="M52 16 L55 24 L63 27 L55 30 L52 38 L49 30 L41 27 L49 24 Z" fill="#ff73ad"/>
+                                <circle cx="28" cy="24" r="4" fill="#ffb8d6"/>
+                            </g>
+                            <path d="M22 58 L48 32" stroke="#ff5c9c" stroke-width="5" stroke-linecap="round"/>
+                            <path d="M52 16 L55 24 L63 27 L55 30 L52 38 L49 30 L41 27 L49 24 Z" fill="#ffffff"/>
+                            <path d="M52 19 L54 25 L60 27 L54 29 L52 35 L50 29 L44 27 L50 25 Z" fill="#ff6aa6"/>
+                            <circle cx="28" cy="24" r="3.5" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">EXTENSIONS</span>
+                </a>
+
+                <a href="prompts.html" class="sticker-tile no-sub tone-blush">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <g transform="rotate(-8 34 40)">
+                                <rect x="14" y="18" width="32" height="40" rx="5" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+                                <rect x="17" y="21" width="26" height="26" rx="3" fill="#ffd6e8"/>
+                            </g>
+                            <g transform="rotate(8 46 42)">
+                                <rect x="30" y="20" width="34" height="42" rx="5" fill="#ffffff" stroke="#ff85b7" stroke-width="2"/>
+                                <rect x="33" y="23" width="28" height="27" rx="3" fill="#ffe6f0"/>
+                                <path d="M47 43 C47 43 39 38 39 33 C39 30 42 29 44 31 C45.5 32.5 47 34 47 34 C47 34 48.5 32.5 50 31 C52 29 55 30 55 33 C55 38 47 43 47 43 Z" fill="#ff5c9c"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">PROMPTS</span>
+                </a>
+
+                <a href="styles.html" class="sticker-tile tone-pop">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <path d="M40 16 C23 16 14 28 14 41 C14 54 24 63 37 63 C42 63 45 60 45 56 C45 53 43 51 43 48 C43 44 46 42 50 42 L56 42 C63 42 66 37 66 31 C66 22 54 16 40 16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+                            <circle cx="28" cy="34" r="4.5" fill="#ff5c9c"/>
+                            <circle cx="38" cy="26" r="4.5" fill="#ff8ec0"/>
+                            <circle cx="51" cy="29" r="4.5" fill="#ffc2dd"/>
+                            <circle cx="26" cy="47" r="4" fill="#ff73ad"/>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">PROMPTING</span>
+                    <span class="tile-sub tile-sub-small">Styles, Overlays, Color, Text</span>
+                </a>
+
+                <a href="themes.html" class="sticker-tile no-sub tone-berry">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <path d="M40 40 C31 28 16 26 16 39 C16 51 31 49 40 40 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M40 40 C49 28 64 26 64 39 C64 51 49 49 40 40 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+                            <path d="M37 42 L26 62 L35 58 L39 43 Z" fill="#ffffff"/>
+                            <path d="M43 42 L54 62 L45 58 L41 43 Z" fill="#ffffff"/>
+                            <circle cx="40" cy="40" r="6" fill="#ff5c9c" stroke="#ffffff" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">THEMES</span>
+                </a>
+
+                <a href="#" class="sticker-tile tone-soft">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <rect x="18" y="24" width="44" height="34" rx="12" fill="#ffffff" stroke="#ffffff" stroke-width="4"/>
+                            <rect x="23" y="30" width="34" height="22" rx="8" fill="#ffe6f0"/>
+                            <circle cx="33" cy="41" r="3.5" fill="#ff5c9c"/>
+                            <circle cx="47" cy="41" r="3.5" fill="#ff5c9c"/>
+                            <path d="M40 14 L40 23" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="40" cy="13" r="4" fill="#ffffff"/>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">BOTS</span>
+                    <span class="tile-sub">Soon</span>
+                </a>
+
+                <a href="https://github.com/ann22cadis/GoogleFlowProxy" class="sticker-tile tone-blush external-warn-link" data-external-title="GoogleFlowProxy (GitHub)">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <path d="M40 16 C27 16 17 26 17 39 C17 49 24 58 33 61 C34 61 35 60 35 59 L35 54 C28 55 27 51 27 51 C26 48 24 47 24 47 C22 45 24 45 24 45 C27 45 28 48 28 48 C30 52 34 51 35 50 C35 48 36 47 37 46 C31 45 26 43 26 35 C26 32 27 30 29 28 C29 27 28 24 29 21 C29 21 31 20 36 23 C38 22 42 22 44 23 C49 20 51 21 51 21 C52 24 51 27 51 28 C53 30 54 32 54 35 C54 43 49 45 43 46 C44 47 45 49 45 52 L45 59 C45 60 46 61 47 61 C56 58 63 49 63 39 C63 26 53 16 40 16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">REVERSE</span>
+                    <span class="tile-sub">GoogleFlowProxy ↗</span>
+                </a>
+
+                <a href="#" class="sticker-tile no-sub tone-berry external-warn-link" data-external-title="Outfit Lab">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <path d="M40 18 C36 18 34 21 36 24 C38 26 40 27 40 29 L20 42 C18 43 19 46 21 46 L59 46 C61 46 62 43 60 42 L40 29" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M27 46 L24 62 L56 62 L53 46 Z" fill="#ffffff" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">OUTFIT LAB</span>
+                </a>
+
+                <a href="https://t.me/cadis_ai" target="_blank" class="sticker-tile no-sub tone-pop">
+                    <div class="tile-deco-circle c-1"></div>
+                    <div class="tile-deco-circle c-2"></div>
+                    <span class="tile-sparkle ts-1">✦</span>
+                    <span class="tile-sparkle ts-2">✦</span>
+                    <div class="tile-icon-wrap">
+                        <svg viewBox="0 0 80 80">
+                            <path d="M62 20 L16 38 L32 45 L52 29 L38 48 L50 58 Z" fill="#ffffff" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="tile-pill">TELEGRAM</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Предупреждение о переходе на внешний сайт -->
+    <div id="external-warn-overlay" class="modal-overlay">
+        <div class="modal-content glass ext-warn-modal">
+            <button type="button" id="external-warn-close" class="modal-close">&times;</button>
+            <div class="ext-warn-body">
+                <span class="ext-modal-badge">Внешняя ссылка ↗</span>
+                <h3 id="external-warn-title">Переход на сторонний сайт</h3>
+                <p id="external-warn-desc">Вы покидаете сайт Cadis и переходите на внешний ресурс:</p>
+                <div id="external-warn-url" class="ext-warn-url"></div>
+                <div class="ext-warn-actions">
+                    <button type="button" id="external-warn-cancel" class="btn btn-outline">Отмена</button>
+                    <a id="external-warn-proceed" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Перейти ↗</a>
+                </div>
             </div>
         </div>
-        <div class="hero-right">
-            <div class="collage-container">
-                <div class="polaroid p-1"><img src="img/index/collage-1.jpg" alt="Art 1"></div>
-                <div class="polaroid p-2"><img src="img/index/collage-2.jpg" alt="Art 2"></div>
-                <div class="polaroid p-3"><img src="img/index/collage-3.jpg" alt="Art 3"></div>
-                <div class="polaroid p-4"><img src="img/index/collage-4.jpg" alt="Art 4"></div>
-                <div class="polaroid p-5"><img src="img/index/collage-5.jpg" alt="Art 5"></div>
-            </div>
-            <img src="img/avatar.png" alt="Cadis Avatar" class="floating-avatar">
-        </div>
-    </section>
+    </div>
 
-    <!-- Футер убран с главной страницы, так как ссылка перенесена в меню кнопок -->
-    
+    <div id="toast" class="toast">Скопировано в буфер обмена!</div>
+
     <script src="script.js"></script>
 </body>
 </html>
