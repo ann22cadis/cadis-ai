@@ -1514,8 +1514,6 @@ footer {
     box-shadow: 0 10px 26px rgba(232, 140, 165, 0.14);
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
-    backface-visibility: hidden;
-    transform: translateZ(0);
 }
 
 .gallery-item.hidden {
@@ -3653,4 +3651,106 @@ footer {
     .prompt-modal-content:not(.image-only-mode):has(#story-progress-track) .modal-related-btn:not([hidden]) {
         top: 22px;
     }
+}
+
+/* ===== ПЕРЕКЛЮЧАТЕЛЬ МОДЕЛЕЙ (styles.html) ===== */
+.model-switch {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto 1.4rem;
+    padding: 4px;
+    gap: 4px;
+    background: #ffffff;
+    border: 2px solid var(--glass-border);
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(232, 140, 165, 0.1);
+}
+.model-btn {
+    background: transparent;
+    border: none;
+    color: #cf6c88;
+    padding: 0.42rem 1.1rem;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--font-heading);
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: var(--transition);
+}
+.model-btn.active {
+    background: var(--accent-pink);
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(232, 140, 165, 0.3);
+}
+@media (hover: hover) and (pointer: fine) {
+    .model-btn:not(.active):hover { background: #fdeef3; }
+}
+.styles-grid[hidden] { display: none !important; }
+.model-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    background: #ffffff;
+    border: 2px dashed var(--glass-border);
+    border-radius: 22px;
+}
+.model-empty strong { color: #cf6c88; }
+@media screen and (max-width: 768px) {
+    .model-btn { font-size: 0.76rem; padding: 0.38rem 0.8rem; }
+}
+
+/* ===== Переключатель моделей: текстовые вкладки вместо очередной «таблетки» ===== */
+.model-switch {
+    padding: 0;
+    gap: 1.6rem;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    border-bottom: 1.5px solid rgba(232, 140, 165, 0.22);
+    margin-bottom: 1.6rem;
+}
+.model-btn {
+    position: relative;
+    padding: 0.35rem 0.1rem 0.55rem;
+    border-radius: 0;
+    color: #c99aa8;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+}
+.model-btn::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: -1.5px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--accent-pink);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+}
+.model-btn.active {
+    background: none;
+    color: #cf6c88;
+    box-shadow: none;
+}
+.model-btn.active::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) {
+    .model-btn:not(.active):hover { background: none; color: #cf6c88; }
+}
+/* Подсказка — просто строка текста, без рамки */
+.compact-preview-note {
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+}
+@media screen and (max-width: 768px) {
+    .model-btn { font-size: 0.82rem; padding: 0.3rem 0.1rem 0.5rem; }
+    .model-switch { gap: 1.2rem; }
 }
