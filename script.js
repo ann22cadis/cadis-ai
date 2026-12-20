@@ -525,7 +525,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     currentModalImages = imagesAttr.split(',').map(s => s.trim()).filter(Boolean);
                     currentModalImgIndex = 0;
                 } else if (img) {
-                    currentModalImages = [img.src];
+                    currentModalImages = [img.getAttribute('data-full') || img.src]; // в сетке лёгкое превью, в окне — оригинал
                     currentModalImgIndex = 0;
                 } else {
                     currentModalImages = [];
@@ -922,3 +922,169 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+// ===== Приближение картинки в окне =====
+// Компьютер: колесо мыши, двойной клик, перетаскивание.
+// Телефон: щипок двумя пальцами, двойной тап, перетаскивание одним пальцем.
+(function () {
+    const img = document.getElementById('prompt-modal-img');
+    if (!img) return;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    const MAX = 5;
+    let s = 1, tx = 0, ty = 0;
+
+    function radius() { return parseFloat(getComputedStyle(img).borderTopLeftRadius) || 0; }
+    function clamp() {
+        const w = img.offsetWidth, h = img.offsetHeight;
+        tx = Math.min(0, Math.max(w * (1 - s), tx));
+        ty = Math.min(0, Math.max(h * (1 - s), ty));
+    }
+    function apply() {
+        const w = img.offsetWidth, h = img.offsetHeight;
+        if (s <= 1.001) {
+            s = 1; tx = 0; ty = 0;
+            img.style.transform = '';
+            img.style.clipPath = '';
+            img.style.touchAction = 'pan-y';
+            if (finePointer) img.style.cursor = 'zoom-in';
+            img.classList.remove('is-zoomed');
+            return;
+        }
+        clamp();
+        img.style.transformOrigin = '0 0';
+        img.style.transform = `translate(${tx}px, ${ty}px) scale(${s})`;
+        // Обрезаем увеличенную картинку по её исходной рамке (со скруглением)
+        const l = -tx / s, t = -ty / s, r = w - (w - tx) / s, b = h - (h - ty) / s;
+        img.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${radius() / s}px)`;
+        img.style.touchAction = 'none';
+        if (finePointer) img.style.cursor = mouseDrag ? 'grabbing' : 'grab';
+        img.classList.add('is-zoomed');
+    }
+    // Точка на экране -> координаты внутри исходной рамки картинки
+    function boxPoint(clientX, clientY) {
+        const rect = img.getBoundingClientRect();
+        return { x: clientX - (rect.left - tx), y: clientY - (rect.top - ty) };
+    }
+    function zoomAt(clientX, clientY, next) {
+        const m = boxPoint(clientX, clientY);
+        next = Math.min(MAX, Math.max(1, next));
+        const lx = (m.x - tx) / s, ly = (m.y - ty) / s;
+        s = next;
+        tx = m.x - s * lx;
+        ty = m.y - s * ly;
+        apply();
+    }
+    function reset() { s = 1; apply(); }
+
+    img.style.touchAction = 'pan-y';
+    img.addEventListener('dragstart', e => e.preventDefault());
+
+    // ---------- Мышь ----------
+    let mouseDrag = false, moved = false, lastX = 0, lastY = 0;
+    if (finePointer) {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('wheel', e => {
+            e.preventDefault();
+            // плавно и для мыши, и для тачпада: сила зависит от прокрутки
+            const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
+            zoomAt(e.clientX, e.clientY, s * Math.exp(-Math.max(-150, Math.min(150, dy)) * 0.0018));
+        }, { passive: false });
+        img.addEventListener('dblclick', e => {
+            e.preventDefault();
+            zoomAt(e.clientX, e.clientY, s > 1 ? 1 : 2.5);
+        });
+        img.addEventListener('mousedown', e => {
+            if (s <= 1 || e.button !== 0) return;
+            e.preventDefault();
+            mouseDrag = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+            apply();
+        });
+        window.addEventListener('mousemove', e => {
+            if (!mouseDrag) return;
+            tx += e.clientX - lastX; ty += e.clientY - lastY;
+            lastX = e.clientX; lastY = e.clientY; moved = true;
+            apply();
+        });
+        window.addEventListener('mouseup', () => { if (mouseDrag) { mouseDrag = false; apply(); } });
+    }
+
+    // ---------- Пальцы ----------
+    let gesture = false;          // идёт щипок/перетаскивание — свайпы листания не срабатывают
+    let pinchDist = 0, pinchScale = 1, pinchMid = null;
+    let panX = 0, panY = 0, touchMoved = false;
+    let lastTap = 0, lastTapX = 0, lastTapY = 0;
+
+    const dist = (a, b) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
+    const mid = (a, b) => ({ x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 });
+
+    img.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) {
+            gesture = true;
+            pinchDist = dist(e.touches[0], e.touches[1]);
+            pinchScale = s;
+            pinchMid = mid(e.touches[0], e.touches[1]);
+        } else if (e.touches.length === 1) {
+            panX = e.touches[0].clientX; panY = e.touches[0].clientY;
+            touchMoved = false;
+            if (s > 1) gesture = true;
+        }
+        if (gesture) e.stopPropagation();
+    }, { passive: true });
+
+    img.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && pinchDist) {
+            if (e.cancelable) e.preventDefault();
+            const m = mid(e.touches[0], e.touches[1]);
+            // сдвиг двумя пальцами + масштаб вокруг центра щипка
+            tx += m.x - pinchMid.x; ty += m.y - pinchMid.y;
+            pinchMid = m;
+            zoomAt(m.x, m.y, pinchScale * dist(e.touches[0], e.touches[1]) / pinchDist);
+            touchMoved = true;
+        } else if (e.touches.length === 1 && s > 1) {
+            if (e.cancelable) e.preventDefault();
+            const t = e.touches[0];
+            tx += t.clientX - panX; ty += t.clientY - panY;
+            panX = t.clientX; panY = t.clientY;
+            touchMoved = true;
+            apply();
+        } else if (e.touches.length === 1) {
+            if (Math.hypot(e.touches[0].clientX - panX, e.touches[0].clientY - panY) > 10) touchMoved = true;
+        }
+        if (gesture) e.stopPropagation();
+    }, { passive: false });
+
+    img.addEventListener('touchend', e => {
+        const wasGesture = gesture;
+        if (e.touches.length < 2) pinchDist = 0;
+        if (e.touches.length === 1) {
+            // один палец остался после щипка — продолжаем перетаскивать от него
+            panX = e.touches[0].clientX; panY = e.touches[0].clientY;
+        }
+        // двойной тап
+        if (e.touches.length === 0 && !touchMoved && e.changedTouches.length === 1) {
+            const t = e.changedTouches[0];
+            const now = Date.now();
+            if (now - lastTap < 300 && Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 30) {
+                zoomAt(t.clientX, t.clientY, s > 1 ? 1 : 2.5);
+                lastTap = 0;
+                e.stopPropagation();
+                if (e.cancelable) e.preventDefault();
+                return;
+            }
+            lastTap = now; lastTapX = t.clientX; lastTapY = t.clientY;
+        }
+        if (e.touches.length === 0) gesture = false;
+        if (wasGesture || s > 1) e.stopPropagation();
+    }, { passive: false });
+
+    // Клик после перетаскивания не должен ничего открывать/закрывать
+    img.addEventListener('click', e => {
+        if (moved || s > 1) { e.stopPropagation(); moved = false; }
+    }, true);
+
+    // Новая картинка или повторное открытие окна — сбрасываем масштаб
+    new MutationObserver(reset).observe(img, { attributes: true, attributeFilter: ['src'] });
+    window.addEventListener('resize', reset);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') reset(); });
+})();

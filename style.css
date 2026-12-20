@@ -3754,3 +3754,35 @@ footer {
     .model-btn { font-size: 0.82rem; padding: 0.3rem 0.1rem 0.5rem; }
     .model-switch { gap: 1.2rem; }
 }
+
+/* три модели в переключателе: ужимаем на телефоне, чтобы влезли в строку */
+@media screen and (max-width: 768px) {
+    .model-switch { gap: 0.85rem; }
+    .model-btn { font-size: 0.74rem; padding: 0.3rem 0 0.5rem; }
+}
+@media screen and (max-width: 340px) {
+    .model-switch { gap: 0.6rem; }
+    .model-btn { font-size: 0.68rem; }
+}
+
+/* Кнопка порядка стилей (сначала новые / старые) — простой текст, не «таблетка» */
+.styles-order-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: -0.9rem auto 1.3rem;
+    padding: 0.25rem 0.5rem;
+    background: none;
+    border: none;
+    color: #c99aa8;
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+.styles-order-btn[aria-pressed="true"] { color: #cf6c88; }
+.styles-order-icon { font-size: 0.95rem; line-height: 1; }
+@media (hover: hover) and (pointer: fine) {
+    .styles-order-btn:hover { color: #cf6c88; }
+}
